@@ -58,17 +58,9 @@ public final class BehaviorMachine {
 
     /// Cursor proximity update from the app layer (`true` = within follow range).
     /// Only follows ~30% of the time for a more natural feel.
+    /// The pet does not follow the pointer. Cursor proximity only records position.
     public func setCursor(inRange: Bool) {
-        guard !parked else { return } // parked: don't chase the cursor
         cursorInRange = inRange
-        if inRange, state == .idle || state == .walk || state == .run {
-            // Only follow the cursor ~30% of the time
-            if rollChance() < 0.30 {
-                enter(.follow)
-            }
-        } else if !inRange, state == .follow {
-            enter(.idle)
-        }
     }
 
     /// A click/pet anywhere on the pet's body.
@@ -211,7 +203,7 @@ public final class BehaviorMachine {
         } else if roll < 0.82 {
             enter(.react)
         } else if roll < 0.89 {
-            enter(.follow)
+            enter(.walk)
         } else {
             enter(.idle)
         }

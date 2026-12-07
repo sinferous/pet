@@ -111,14 +111,13 @@ final class BehaviorMachineTests: XCTestCase {
         XCTAssertEqual(m.state, .idle)
     }
 
-    func testParkedSuppressesFollow() {
-        let m = makeMachine(roll: 0.10) // roll < 0.30 allows follow
-        m.setParked(true)
+    func testCursorNeverStartsFollow() {
+        let m = makeMachine(roll: 0.10)
         m.setCursor(inRange: true)
-        XCTAssertEqual(m.state, .idle) // no follow while parked
+        XCTAssertNotEqual(m.state, .follow)
         m.setParked(false)
         m.setCursor(inRange: true)
-        XCTAssertEqual(m.state, .follow) // follow works again
+        XCTAssertNotEqual(m.state, .follow)
     }
 
     func testTriggerActivityFromMenu() {
@@ -146,22 +145,6 @@ final class BehaviorMachineTests: XCTestCase {
         m.handleClick()
         XCTAssertEqual(m.state, .react)
         advance(m, by: 3)
-        XCTAssertEqual(m.state, .idle)
-    }
-
-    func testCursorProximityStartsAndStopsFollow() {
-        let m = makeMachine(roll: 0.10) // roll < 0.30 allows follow
-        m.setCursor(inRange: true)
-        XCTAssertEqual(m.state, .follow)
-        m.setCursor(inRange: false)
-        XCTAssertEqual(m.state, .idle)
-    }
-
-    func testFollowTimesOut() {
-        let m = makeMachine(roll: 0.10) // roll < 0.30 allows follow
-        m.setCursor(inRange: true)
-        XCTAssertEqual(m.state, .follow)
-        advance(m, by: 11) // follow lasts 10s
         XCTAssertEqual(m.state, .idle)
     }
 
