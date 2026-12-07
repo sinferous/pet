@@ -421,18 +421,6 @@ const waterSentences = [
   "💧 Drink up!"
 ];
 
-const catVoices = [
-  "Purrrrr...",
-  "Meow~",
-  "Prrrp?",
-  "Mrrrp!",
-  "Nyaa~",
-  "Prrrr...",
-  "Meow! 🐾",
-  "*stretches*",
-  "Purrrrrrrrr..."
-];
-
 let speechTimeout = null;
 let isWaterReminderActive = false;
 
@@ -483,14 +471,6 @@ window.closeSpeechBubble = (event) => {
     }
   }
 };
-
-function triggerRandomMeow() {
-  const bubble = document.getElementById('speechBubble');
-  if (bubble && bubble.style.display === 'block') return;
-
-  const idx = Math.floor(Math.random() * catVoices.length);
-  showSpeechBubble(catVoices[idx], false);
-}
 
 function showSayBubble() {
   const bubble = document.getElementById('speechBubble');
