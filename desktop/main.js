@@ -145,11 +145,7 @@ function createWindow() {
         cursor.y < bounds.y + bounds.height
       );
       
-      if (inside) {
-        const x = cursor.x - bounds.x;
-        const y = cursor.y - bounds.y;
-        mainWindow.webContents.send('check-mouse-position', { x, y });
-      } else {
+      if (!inside) {
         mainWindow.setIgnoreMouseEvents(true);
       }
     }, 50);
