@@ -878,14 +878,20 @@ window.addEventListener('keydown', (e) => {
   }
 });
 
-window.triggerState = (stateName) => {
-  if (!isDevMode) return;
+// Used by the tray "Movements" menu (production) and the dev panel.
+function playState(stateName) {
   if (stateName === 'drink') {
     triggerWaterHydrationFlow();
   } else {
     isManuallyParked = false;
     behavior.enter(stateName);
   }
+}
+
+// Dev-panel global (index.html control buttons). Blocked in packaged builds.
+window.triggerState = (stateName) => {
+  if (!isDevMode) return;
+  playState(stateName);
 };
 
 let customReminders = [];
@@ -1018,7 +1024,7 @@ if (isElectron) {
     } else if (action === 'say') {
       showSayBubble();
     } else if (action === 'trigger-state') {
-      triggerState(data);
+      playState(data);
     } else if (action === 'prompt-custom-reminder') {
       showReminderDialog();
     }
