@@ -31,6 +31,8 @@ final class PetWindowController {
 
     // ── Drag state ──
     private var isDragging = false
+    /// True from mouse-down to mouse-up. While set, tick() does not move the window.
+    private var isPointerDown = false
     private var dragOffset: NSPoint = .zero
     private var baseWindowY: CGFloat = 0
     private var isManuallyParked = false
@@ -215,6 +217,11 @@ final class PetWindowController {
             if abs(window.frame.origin.y - targetY) > 0.1 {
                 window.setFrameOrigin(NSPoint(x: window.frame.origin.x, y: targetY))
             }
+            return
+        }
+
+        // While the pointer is held, the drag handler owns the window position.
+        if isPointerDown {
             return
         }
 
@@ -469,6 +476,7 @@ final class PetWindowController {
         let mouseLoc = NSEvent.mouseLocation
         dragOffset = NSPoint(x: mouseLoc.x - window.frame.origin.x,
                              y: mouseLoc.y - window.frame.origin.y)
+        isPointerDown = true
     }
 
     private func handleMouseDragged(to scenePoint: NSPoint) {
@@ -498,6 +506,7 @@ final class PetWindowController {
     }
 
     private func handleMouseUp() {
+        isPointerDown = false
         if isDragging {
             isDragging = false
             behavior.handleDragEnd()
