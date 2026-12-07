@@ -139,9 +139,14 @@ npm start
 # Package for Windows distribution (exe)
 npm run dist
 
-# Package for Linux distribution (AppImage & deb)
+# Package for Linux distribution (deb)
 npm run dist:linux
 ```
+
+### Platform notes
+- **Windows:** Builds as an NSIS setup installer only (no portable build). Installs to `%LOCALAPPDATA%\Programs\luna\`, a stable path for "Start at Login". Electron 32+ quotes the autostart Registry path, so paths with spaces work. On startup, if the app runs from a temp folder (e.g. inside a ZIP), a warning dialog says that Start at Login will not survive a restart.
+- **Linux:** Click-through uses a 50 ms cursor poll in `desktop/main.js`, because `{ forward: true }` is not supported on X11. Cursor coordinates are divided by the display scale factor, so fractional scaling works. The window is type `utility`, which hides the app from the GNOME/Ubuntu dock.
+- **Custom reminder time:** Typing `6:20` is stored as `06:20`. The colon is added automatically only when typing forward, so Backspace works.
 
 ---
 
