@@ -151,12 +151,14 @@ async function initScreens() {
 }
 
 let isStayAtBottom = false;
+let isDevMode = !isElectron; // browser preview is always dev; Electron reads isDev from main
 
 if (isElectron) {
   ipcRenderer.invoke('get-settings').then(s => {
     if (s && typeof s.stayAtBottom === 'boolean') {
       isStayAtBottom = s.stayAtBottom;
     }
+    isDevMode = !!(s && s.isDev);
   });
   ipcRenderer.on('update-settings', (event, s) => {
     if (s && typeof s.stayAtBottom === 'boolean') {
@@ -866,19 +868,18 @@ window.cancelPromptDialog = () => {
 
 if (!isElectron && typeof Notification !== 'undefined' && Notification.requestPermission) {
   Notification.requestPermission().catch(err => {
-    console.log('Notification permission request ignored or blocked', err);
+    console.warn('Notification permission request ignored or blocked', err);
   });
 }
 
 window.addEventListener('keydown', (e) => {
-  if (e.key.toLowerCase() === 'w') {
-    console.log('Mocking water reminder...');
+  if (isDevMode && e.key.toLowerCase() === 'w') {
     triggerWaterHydrationFlow();
   }
 });
 
 window.triggerState = (stateName) => {
-  console.log(`Manually triggering state: ${stateName}`);
+  if (!isDevMode) return;
   if (stateName === 'drink') {
     triggerWaterHydrationFlow();
   } else {

@@ -374,7 +374,7 @@ function sendToRenderer(channel, ...args) {
 
 // IPC Handlers for Settings synchronization
 ipcMain.handle('get-settings', () => {
-  return settings;
+  return { ...settings, isDev: !app.isPackaged };
 });
 
 ipcMain.on('update-settings', (event, newSettings) => {
